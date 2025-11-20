@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffd6e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hidden { display: none; }
+
+    /* PIN SCREEN */
+    #pinScreen { text-align: center; }
+    #pinDisplay {
+      font-size: 2rem;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+    }
+    .pin-buttons button {
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+      margin: 8px;
+      border-radius: 12px;
+      border: none;
+      background: #ff8fb1;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pin-buttons button:active {
+      transform: scale(0.9);
+      background: #ff6f9b;
+    }
+
+    /* MAIN SCREEN */
+    #mainScreen { 
+      text-align: center; 
+      animation: fadeIn 1s ease; 
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    h1 { 
+      font-size: 2.5rem; 
+      color: #d63384; 
+      margin-top: -10px;
+    }
+
+    .cake-wrapper{
+      width:200px;
+      height:200px;
+      margin:auto;
+      position:relative;
+    }
+    .cake-base{
+      width:180px;
+      height:60px;
+      background:#ff9ac2;
+      border-radius:10px;
+      position:absolute;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .cake-layer{
+      width:150px;
+      height:50px;
+      background:#ffb3d7;
+      border-radius:10px;
+      position:absolute;
+      bottom:55px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .cake-top{
+      width:120px;
+      height:40px;
+      background:#ffc2e1;
+      border-radius:10px;
+      position:absolute;
+      bottom:100px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .candle-stick{
+      width:12px;
+      height:35px;
+      background:#ffffff;
+      position:absolute;
+      bottom:135px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:4px;
+    }
+    .candle-flame{
+      width:15px;
+      height:25px;
+      background:#ffdd55;
+      border-radius:50% 50% 40% 40%;
+      position:absolute;
+      bottom:160px;
+      left:50%;
+      transform:translateX(-50%);
+      animation:flicker 0.4s infinite;
+    }
+    @keyframes flicker{
+      0%{transform:translateX(-50%) scale(1);} 
+      50%{transform:translateX(-50%) scale(1.15);} 
+      100%{transform:translateX(-50%) scale(1);} 
+    }
+
+    #wishBtn {
+      margin-top: 25px;
+      background: #ff5fa4;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #wishBtn:hover {
+      transform: scale(1.05);
+      background:#ff3f92;
+    }
+
+    /* WISH SCREEN */
+    #wishScreen { 
+      text-align:center; 
+      animation:fadeIn 1s ease; 
+    }
+    #wishBox {
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      width:80%;
+      margin:auto;
+      font-size:1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" src="https://cdn.pixabay.com/audio/2022/03/15/audio_5b66c4e6f1.mp3"></audio>
+
+<!-- PIN SCREEN -->
+<div id="pinScreen">
+  <h2>Masukkan Sandi</h2>
+  <p>Clue: ur birthdate✨</p>
+
+  <div id="pinDisplay">________</div>
+
+  <div class="pin-buttons">
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button><br>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button><br>
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button><br>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="backspace()" style="background:#d63384">⌫</button>
+  </div>
+
+  <p id="error" style="color:red; margin-top:10px;"></p>
+</div>
+
+<!-- MAIN SCREEN -->
+<div id="mainScreen" class="hidden">
+  <h1>Happy Birthday Kak Gabby!!🎂🎉🥳❤️🎀</h1>
+
+  <div class="cake-wrapper">
+    <div class="cake-base"></div>
+    <div class="cake-layer"></div>
+    <div class="cake-top"></div>
+    <div class="candle-stick"></div>
+    <div class="candle-flame"></div>
+  </div>
+
+  <button id="wishBtn">Wishnyaaa✨🎀</button>
+</div>
+
+<!-- WISH PAGE -->
+<div id="wishScreen" class="hidden">
+  <h1>My Wish for You 💗</h1>
+  <div id="wishBox">
+    Kiranya Tuhan menyertai setiap langkah kakak, memberi kekuatan, sukacita, dan berkat melimpah. 
+    Semangat dalam kuliah, nyusun skripsinyaa, dan juga pelayanannyaa!! 
+    Juga kiranya, apa yang disemogakan, bisa tersemogakann. AMENN
+    Once Again, Happy birthday Kak Gabby, love u!! 
+    💕❤️🤩
+  </div>
+</div>
+
+<script>
+  let inputPin = "";
+  const correctPin = "21112003";
+
+  function press(num) {
+    inputPin += num;
+    document.getElementById("pinDisplay").textContent = inputPin.padEnd(8, "_");
+
+    if (inputPin.length === 8) {
+      if (inputPin === correctPin) {
+        document.getElementById("pinScreen").classList.add("hidden");
+        document.getElementById("mainScreen").classList.remove("hidden");
+        document.getElementById("bgm").play();
+      } else {
+        document.getElementById("error").textContent = "Sandi salah, coba lagi yaa 💗";
+        inputPin = "";
+        document.getElementById("pinDisplay").textContent = "________";
+      }
+    }
+  }
+
+  function backspace() {
+    inputPin = inputPin.slice(0, -1);
+    document.getElementById("pinDisplay").textContent = inputPin.padEnd(8, "_");
+  }
+
+  document.getElementById("wishBtn").addEventListener("click", () => {
+    document.getElementById("mainScreen").classList.add("hidden");
+    document.getElementById("wishScreen").classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
